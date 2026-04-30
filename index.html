@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Revisão de Biologia</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #05070f;
+      color: #edf0f7;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(76, 110, 245, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(76, 110, 245, 0.07) 1px, transparent 1px);
+      background-size: 54px 54px;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(76, 110, 245, 0.14), transparent 38%),
+        linear-gradient(315deg, rgba(232, 255, 71, 0.05), transparent 42%);
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 26px 18px 52px;
+    }
+
+    header {
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(12, 15, 29, 0.98), rgba(19, 23, 41, 0.94));
+      border: 1px solid #1e2340;
+      border-radius: 8px;
+      padding: 34px;
+      margin-bottom: 16px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.38);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #3b5bdb, #e8ff47, transparent);
+    }
+
+    header::after {
+      content: "Biologia";
+      position: absolute;
+      right: 28px;
+      bottom: 18px;
+      color: rgba(255, 255, 255, 0.04);
+      font-size: 90px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      max-width: 680px;
+      font-size: clamp(36px, 7vw, 66px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    h1::before {
+      content: "Banco de estudo";
+      display: block;
+      margin-bottom: 14px;
+      font-size: 12px;
+      line-height: 1;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #e8ff47;
+    }
+
+    header p {
+      margin: 0;
+      max-width: 560px;
+      color: #a6accb;
+      font-size: 17px;
+    }
+
+    nav {
+      background: rgba(5, 7, 15, 0.84);
+      border: 1px solid #1e2340;
+      border-radius: 8px;
+      padding: 9px;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 10px;
+      z-index: 5;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    nav a {
+      display: inline-block;
+      color: #9da5ca;
+      text-decoration: none;
+      padding: 9px 13px;
+      margin: 3px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: #ffffff;
+      background: rgba(59, 91, 219, 0.18);
+      border-color: rgba(76, 110, 245, 0.35);
+      outline: none;
+    }
+
+    section {
+      background: rgba(12, 15, 29, 0.96);
+      border: 1px solid #1e2340;
+      border-radius: 8px;
+      margin-bottom: 28px;
+      padding: 26px;
+      scroll-margin-top: 92px;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.26);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      color: #ffffff;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.12;
+      letter-spacing: 0;
+      font-weight: 800;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 70px;
+      height: 3px;
+      margin-top: 12px;
+      background: linear-gradient(90deg, #3b5bdb, #e8ff47);
+      border-radius: 999px;
+    }
+
+    h3 {
+      margin: 24px 0 12px;
+      color: #dfe4f6;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    p {
+      color: #c9cfe6;
+    }
+
+    .chapter-label {
+      margin: 0 0 8px;
+      color: #e8ff47;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 18px 0 20px;
+    }
+
+    .study-box {
+      background: #131729;
+      border: 1px solid #2d3360;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .study-box strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #ffffff;
+      font-size: 15px;
+    }
+
+    .study-box p,
+    .study-box ul {
+      margin: 0;
+      color: #c9cfe6;
+      font-size: 14px;
+    }
+
+    .study-box ul {
+      padding-left: 18px;
+    }
+
+    .study-box li {
+      margin: 5px 0;
+    }
+
+    .note-box {
+      background: #0f1324;
+      border: 1px solid #1e2340;
+      border-left: 4px solid #e8ff47;
+      border-radius: 8px;
+      padding: 15px 16px;
+      margin: 16px 0;
+    }
+
+    .note-box p {
+      margin: 6px 0;
+      font-size: 14px;
+    }
+
+    .question-card {
+      background: #0f1324;
+      border: 1px solid #1e2340;
+      border-radius: 8px;
+      margin: 12px 0;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .question-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: #3b5bdb;
+    }
+
+    .question-card:nth-of-type(3n)::before {
+      background: #e8ff47;
+    }
+
+    .question-card:nth-of-type(3n + 1)::before {
+      background: #4c6ef5;
+    }
+
+    .question-card:hover {
+      background: #131729;
+      border-color: #2d3360;
+      transform: translateY(-2px);
+    }
+
+    .question-card strong {
+      display: block;
+      margin-bottom: 10px;
+      padding-left: 4px;
+      color: #f8f9ff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .alternatives {
+      margin: 0 0 8px;
+      padding-left: 4px;
+    }
+
+    .alternatives p {
+      margin: 5px 0;
+      color: #c9cfe6;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 8px;
+      border: 1px solid #2d3360;
+      border-radius: 999px;
+      background: transparent;
+      color: #eef0f8;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: Arial, Helvetica, sans-serif;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    button:hover,
+    button:focus {
+      background: #e8ff47;
+      border-color: #e8ff47;
+      color: #05070f;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .answer {
+      display: none;
+      margin-top: 13px;
+      padding: 13px 14px;
+      background: rgba(5, 7, 15, 0.72);
+      border: 1px solid #1e2340;
+      border-left: 4px solid #e8ff47;
+      border-radius: 6px;
+      color: #c9cfe6;
+    }
+
+    .answer p {
+      margin: 6px 0;
+      font-size: 14px;
+    }
+
+    .answer .final {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding: 24px;
+      background: rgba(12, 15, 29, 0.96);
+      border: 1px solid #1e2340;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.22);
+    }
+
+    footer p {
+      margin: 0;
+      color: #9da5ca;
+      font-size: 14px;
+    }
+
+    ::selection {
+      background: #e8ff47;
+      color: #05070f;
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        padding: 14px 10px 34px;
+      }
+
+      header {
+        min-height: 220px;
+        padding: 24px 18px;
+      }
+
+      header::after {
+        font-size: 52px;
+        right: 14px;
+        bottom: 12px;
+      }
+
+      nav {
+        position: static;
+      }
+
+      nav a {
+        display: block;
+        margin: 5px 0;
+        text-align: center;
+      }
+
+      section {
+        padding: 18px 12px;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .question-card {
+        padding: 14px 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Revisão de Biologia</h1>
+      <p>Resumo e exercícios para revisar o conteúdo da prova.</p>
+    </header>
+
+    <nav aria-label="Menu de matérias">
+      <a href="#platelmintos">Platelmintos</a>
+      <a href="#conceitos">Conceitos fundamentais</a>
+      <a href="#mendel">Primeira Lei de Mendel</a>
+    </nav>
+
+    <main>
+      <section id="platelmintos">
+        <p class="chapter-label">Capítulo 1 - Frente A</p>
+        <h2>Filo Platyhelminthes: Platelmintos</h2>
+        <p>Os platelmintos são vermes de corpo achatado, com organização mais simples que a de muitos outros animais, mas já apresentam tecidos, órgãos e simetria bilateral. Eles aparecem tanto em ambientes aquáticos e úmidos quanto no interior de outros seres vivos, quando vivem como parasitas.</p>
+
+        <div class="summary-grid">
+          <div class="study-box">
+            <strong>Características principais</strong>
+            <ul>
+              <li>Corpo achatado dorsoventralmente.</li>
+              <li>Simetria bilateral e três folhetos embrionários.</li>
+              <li>São acelomados, sem cavidade corporal verdadeira.</li>
+              <li>Não possuem sistemas respiratório e circulatório.</li>
+            </ul>
+          </div>
+          <div class="study-box">
+            <strong>Trocas e digestão</strong>
+            <p>As trocas gasosas ocorrem por difusão pela superfície corporal. Muitos têm cavidade digestiva incompleta, com apenas uma abertura. As tênias, por serem parasitas intestinais, não possuem tubo digestório e absorvem nutrientes pela superfície do corpo.</p>
+          </div>
+          <div class="study-box">
+            <strong>Grupos importantes</strong>
+            <p>As planárias são exemplos de vida livre. Trematódeos, como o Schistosoma mansoni, e cestódeos, como Taenia solium e Taenia saginata, são exemplos parasitas cobrados com frequência em provas.</p>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <p><strong>Comparação útil:</strong> planárias vivem livremente e têm grande capacidade de regeneração. Já tênias e esquistossomos dependem de hospedeiros e apresentam adaptações ao parasitismo, como estruturas de fixação e alta produção de ovos.</p>
+          <p><strong>Exemplos de doenças:</strong> teníase ocorre pela ingestão de carne contaminada com larvas. Cisticercose ocorre pela ingestão de ovos de Taenia solium. Esquistossomose envolve caramujo como hospedeiro intermediário.</p>
+        </div>
+
+        <h3>Exercícios</h3>
+        <div class="question-card">
+          <strong>1. Uma característica que ajuda a reconhecer os platelmintos é:</strong>
+          <div class="alternatives">
+            <p>A) corpo cilíndrico, segmentado e com pernas articuladas.</p>
+            <p>B) corpo achatado, simetria bilateral e ausência de celoma.</p>
+            <p>C) corpo com concha externa e respiração por pulmões.</p>
+            <p>D) corpo formado por anéis e sistema circulatório fechado.</p>
+            <p>E) corpo radial e tentáculos ao redor da boca.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: B)</p>
+            <p>Platelmintos são vermes achatados, bilaterais e acelomados, ou seja, não têm cavidade corporal verdadeira.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>2. Por que muitos platelmintos conseguem viver sem sistema respiratório?</strong>
+          <div class="alternatives">
+            <p>A) Porque produzem oxigênio no intestino.</p>
+            <p>B) Porque usam brânquias internas muito ramificadas.</p>
+            <p>C) Porque fazem trocas gasosas por difusão pela superfície do corpo.</p>
+            <p>D) Porque respiram apenas durante a fase larval.</p>
+            <p>E) Porque dependem do sangue do hospedeiro para respirar.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: C)</p>
+            <p>O corpo achatado facilita a difusão de gases entre as células e o ambiente.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>3. A planária é usada em aulas para mostrar a capacidade de:</strong>
+          <div class="alternatives">
+            <p>A) regeneração.</p>
+            <p>B) fotossíntese.</p>
+            <p>C) metamorfose completa.</p>
+            <p>D) circulação fechada.</p>
+            <p>E) formação de concha.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: A)</p>
+            <p>Planárias conseguem regenerar partes perdidas do corpo, característica bastante marcante do grupo.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>4. Em relação às tênias, é correto afirmar que:</strong>
+          <div class="alternatives">
+            <p>A) possuem tubo digestório completo, com boca e ânus.</p>
+            <p>B) vivem apenas em água doce e não causam doenças humanas.</p>
+            <p>C) absorvem nutrientes diretamente pela superfície corporal.</p>
+            <p>D) respiram por pulmões simples localizados no escólex.</p>
+            <p>E) são animais com exoesqueleto rígido.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: C)</p>
+            <p>A tênia vive no intestino do hospedeiro e absorve alimento já digerido pela parede do corpo.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>5. Uma pessoa come carne bovina malcozida contendo larvas de Taenia saginata. A doença que ela pode desenvolver é:</strong>
+          <div class="alternatives">
+            <p>A) esquistossomose.</p>
+            <p>B) teníase.</p>
+            <p>C) cisticercose.</p>
+            <p>D) amarelão.</p>
+            <p>E) ascaridíase.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: B)</p>
+            <p>A teníase ocorre quando a pessoa ingere larvas presentes em carne contaminada e malcozida.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>6. A cisticercose humana está mais associada à ingestão de:</strong>
+          <div class="alternatives">
+            <p>A) ovos de Taenia solium em água ou alimentos contaminados.</p>
+            <p>B) larvas de Taenia saginata na carne bovina.</p>
+            <p>C) cercárias liberadas por caramujos em lagoas.</p>
+            <p>D) ovos de Schistosoma mansoni presentes na carne.</p>
+            <p>E) vermes adultos encontrados no solo seco.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: A)</p>
+            <p>Na cisticercose, a pessoa ingere ovos de Taenia solium, que podem originar larvas em tecidos do corpo.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>7. Na esquistossomose, o caramujo participa do ciclo como:</strong>
+          <div class="alternatives">
+            <p>A) hospedeiro definitivo.</p>
+            <p>B) predador natural do verme adulto.</p>
+            <p>C) hospedeiro intermediário.</p>
+            <p>D) transmissor de ovos pela picada.</p>
+            <p>E) produtor de anticorpos contra o parasita.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: C)</p>
+            <p>O caramujo abriga fases larvais do Schistosoma mansoni antes da liberação das cercárias na água.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>8. Um estudante afirmou que todos os platelmintos são parasitas. Essa afirmação está:</strong>
+          <div class="alternatives">
+            <p>A) correta, pois o grupo não possui espécies de vida livre.</p>
+            <p>B) correta, pois planárias também vivem no intestino humano.</p>
+            <p>C) incorreta, pois há espécies de vida livre, como as planárias.</p>
+            <p>D) incorreta, pois tênias são moluscos e não platelmintos.</p>
+            <p>E) correta apenas para animais com simetria radial.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: C)</p>
+            <p>Nem todos são parasitas. Planárias são platelmintos de vida livre comuns em ambientes úmidos ou aquáticos.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>9. A presença de simetria bilateral nos platelmintos se relaciona melhor com:</strong>
+          <div class="alternatives">
+            <p>A) organização do corpo em lado direito e esquerdo, favorecendo deslocamento direcionado.</p>
+            <p>B) ausência completa de tecidos verdadeiros.</p>
+            <p>C) corpo dividido em muitos anéis iguais.</p>
+            <p>D) capacidade obrigatória de viver dentro de outro animal.</p>
+            <p>E) presença de asas em uma fase adulta.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: A)</p>
+            <p>A simetria bilateral organiza o corpo em dois lados e costuma estar ligada a locomoção mais orientada.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>10. Uma medida eficiente para reduzir teníase é:</strong>
+          <div class="alternatives">
+            <p>A) evitar qualquer contato com plantas.</p>
+            <p>B) cozinhar bem carnes suína e bovina e melhorar a inspeção sanitária.</p>
+            <p>C) eliminar todos os insetos transmissores.</p>
+            <p>D) beber água com cercárias para gerar imunidade.</p>
+            <p>E) usar antibiótico antes de comer carne.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: B)</p>
+            <p>O cozimento adequado e a fiscalização reduzem o risco de ingestão de larvas viáveis.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="conceitos">
+        <p class="chapter-label">Capítulo 1 - Frente B</p>
+        <h2>Conceitos Fundamentais</h2>
+        <p>Antes de estudar Mendel, é importante dominar alguns termos de genética. Eles explicam como características são transmitidas, por que irmãos podem ser diferentes e como o ambiente pode influenciar aquilo que observamos em um organismo.</p>
+
+        <div class="summary-grid">
+          <div class="study-box">
+            <strong>DNA, gene e cromossomo</strong>
+            <p>O DNA guarda informações hereditárias. Um gene é um trecho de DNA relacionado a uma característica. Cromossomos são estruturas formadas por DNA associado a proteínas, organizando muitos genes.</p>
+          </div>
+          <div class="study-box">
+            <strong>Alelos, genótipo e fenótipo</strong>
+            <p>Alelos são versões de um gene. Genótipo é a composição genética, como AA, Aa ou aa. Fenótipo é a característica observável, resultado da ação do genótipo e, em muitos casos, do ambiente.</p>
+          </div>
+          <div class="study-box">
+            <strong>Dominância e recessividade</strong>
+            <p>Um alelo dominante pode se manifestar mesmo em dose simples, como em Aa. Um alelo recessivo geralmente só aparece no fenótipo quando está em dose dupla, como em aa.</p>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <p><strong>Exemplo:</strong> uma planta pode ter genótipo Aa e apresentar flor roxa se o alelo A for dominante. Ela carrega o alelo a, mas ele não aparece no fenótipo nessa combinação.</p>
+          <p><strong>Comparação:</strong> homozigoto tem dois alelos iguais, como AA ou aa. Heterozigoto tem alelos diferentes, como Aa.</p>
+        </div>
+
+        <h3>Exercícios</h3>
+        <div class="question-card">
+          <strong>11. Em genética, um gene pode ser entendido como:</strong>
+          <div class="alternatives">
+            <p>A) qualquer proteína pronta no citoplasma.</p>
+            <p>B) um trecho de DNA relacionado a uma informação hereditária.</p>
+            <p>C) uma célula reprodutiva completa.</p>
+            <p>D) um órgão que produz gametas.</p>
+            <p>E) uma característica visível, como altura ou cor.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: B)</p>
+            <p>Gene é uma porção do DNA que participa da determinação de características hereditárias.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>12. Alelos são:</strong>
+          <div class="alternatives">
+            <p>A) versões diferentes de um mesmo gene.</p>
+            <p>B) órgãos responsáveis pela digestão celular.</p>
+            <p>C) moléculas que sempre impedem a herança genética.</p>
+            <p>D) cromossomos de espécies diferentes.</p>
+            <p>E) características causadas apenas pelo ambiente.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: A)</p>
+            <p>Um mesmo gene pode ter formas alternativas, chamadas alelos.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>13. O genótipo de um indivíduo heterozigoto é representado por:</strong>
+          <div class="alternatives">
+            <p>A) AA.</p>
+            <p>B) aa.</p>
+            <p>C) Aa.</p>
+            <p>D) AABB.</p>
+            <p>E) apenas pelo fenótipo.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: C)</p>
+            <p>Heterozigoto possui dois alelos diferentes para o mesmo gene, como Aa.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>14. Uma pessoa tem genes para produzir determinada proteína, mas uma condição ambiental altera a intensidade da característica. Esse exemplo mostra que o fenótipo depende:</strong>
+          <div class="alternatives">
+            <p>A) somente do ambiente.</p>
+            <p>B) somente dos gametas masculinos.</p>
+            <p>C) do genótipo e, em muitos casos, do ambiente.</p>
+            <p>D) apenas do número de cromossomos sexuais.</p>
+            <p>E) da troca completa de DNA entre células do corpo.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: C)</p>
+            <p>O fenótipo é a característica observada e pode resultar da interação entre genes e ambiente.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>15. Se o alelo A é dominante sobre a, qual genótipo apresenta o fenótipo recessivo?</strong>
+          <div class="alternatives">
+            <p>A) AA.</p>
+            <p>B) Aa.</p>
+            <p>C) aA.</p>
+            <p>D) aa.</p>
+            <p>E) A.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: D)</p>
+            <p>O fenótipo recessivo aparece quando o alelo recessivo está em dose dupla.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>16. Um indivíduo AA e outro aa têm em comum o fato de serem:</strong>
+          <div class="alternatives">
+            <p>A) heterozigotos.</p>
+            <p>B) homozigotos.</p>
+            <p>C) sempre recessivos.</p>
+            <p>D) geneticamente idênticos.</p>
+            <p>E) formados por alelos diferentes.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: B)</p>
+            <p>Ambos têm alelos iguais no par, portanto são homozigotos.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>17. Ao dizer que uma característica é hereditária, estamos dizendo que ela pode ser:</strong>
+          <div class="alternatives">
+            <p>A) transmitida de uma geração para outra por material genético.</p>
+            <p>B) criada apenas por treino e nunca passada aos descendentes.</p>
+            <p>C) apagada completamente pela alimentação.</p>
+            <p>D) sempre dominante em todos os organismos.</p>
+            <p>E) causada por parasitas do sangue.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: A)</p>
+            <p>Características hereditárias são transmitidas por meio dos genes herdados dos pais.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>18. A alternativa que diferencia corretamente genótipo e fenótipo é:</strong>
+          <div class="alternatives">
+            <p>A) genótipo é o ambiente, fenótipo é o DNA.</p>
+            <p>B) genótipo é a composição genética, fenótipo é a característica observável.</p>
+            <p>C) genótipo só existe em plantas, fenótipo só existe em animais.</p>
+            <p>D) genótipo é sempre recessivo, fenótipo é sempre dominante.</p>
+            <p>E) genótipo é uma doença, fenótipo é um cromossomo.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: B)</p>
+            <p>Genótipo indica os alelos; fenótipo indica como a característica aparece.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>19. Um casal tem filhos com combinações diferentes de alelos porque, durante a formação dos gametas:</strong>
+          <div class="alternatives">
+            <p>A) todos os genes desaparecem.</p>
+            <p>B) os alelos podem ser separados e recombinados.</p>
+            <p>C) apenas o DNA materno é mantido.</p>
+            <p>D) os cromossomos viram proteínas digestivas.</p>
+            <p>E) o fenótipo dos pais é copiado sem variação.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: B)</p>
+            <p>A formação dos gametas separa alelos e permite novas combinações na fecundação.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>20. Em um heredograma simples, quadrados e círculos costumam representar:</strong>
+          <div class="alternatives">
+            <p>A) tipos de proteínas.</p>
+            <p>B) cromossomos duplicados.</p>
+            <p>C) indivíduos masculinos e femininos.</p>
+            <p>D) apenas indivíduos doentes.</p>
+            <p>E) células sem núcleo.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: C)</p>
+            <p>Em heredogramas, quadrado geralmente indica sexo masculino e círculo indica sexo feminino.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="mendel">
+        <p class="chapter-label">Capítulo 1 - Frente B</p>
+        <h2>Primeira Lei de Mendel</h2>
+        <p>A Primeira Lei de Mendel, também chamada de Lei da Segregação dos Fatores, explica que cada característica é determinada por um par de fatores, hoje chamados de alelos. Durante a formação dos gametas, esses alelos se separam, de modo que cada gameta recebe apenas um alelo de cada par.</p>
+
+        <div class="summary-grid">
+          <div class="study-box">
+            <strong>Ideia central</strong>
+            <p>Para uma característica, o indivíduo possui dois alelos, um herdado de cada progenitor. Na meiose, esses alelos se separam. Depois, na fecundação, os pares são restabelecidos.</p>
+          </div>
+          <div class="study-box">
+            <strong>Cruzamento clássico</strong>
+            <p>Em um cruzamento entre AA e aa, toda a geração F1 será Aa. Se dois indivíduos Aa forem cruzados, a proporção genotípica esperada é 1 AA : 2 Aa : 1 aa.</p>
+          </div>
+          <div class="study-box">
+            <strong>Proporções</strong>
+            <p>Quando há dominância completa, o cruzamento Aa x Aa gera proporção fenotípica de 3 dominantes para 1 recessivo. Essa proporção vale para uma característica analisada por vez.</p>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <p><strong>Exemplo:</strong> se A determina semente amarela e a determina semente verde, plantas Aa terão sementes amarelas. No cruzamento Aa x Aa, há chance de surgir aa, ou seja, semente verde.</p>
+          <p><strong>Cuidado comum:</strong> o indivíduo heterozigoto manifesta o fenótipo dominante, mas ainda pode transmitir o alelo recessivo aos descendentes.</p>
+        </div>
+
+        <h3>Exercícios</h3>
+        <div class="question-card">
+          <strong>21. A Primeira Lei de Mendel afirma que:</strong>
+          <div class="alternatives">
+            <p>A) os alelos de um par se separam durante a formação dos gametas.</p>
+            <p>B) todos os genes ficam juntos em todos os gametas.</p>
+            <p>C) apenas características ambientais são herdadas.</p>
+            <p>D) gametas possuem sempre dois alelos para cada gene.</p>
+            <p>E) cromossomos não participam da hereditariedade.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: A)</p>
+            <p>A lei descreve a segregação dos alelos, fazendo com que cada gameta receba apenas um alelo do par.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>22. No cruzamento AA x aa, considerando dominância completa, os descendentes da F1 serão:</strong>
+          <div class="alternatives">
+            <p>A) 100% AA.</p>
+            <p>B) 100% aa.</p>
+            <p>C) 50% AA e 50% aa.</p>
+            <p>D) 100% Aa.</p>
+            <p>E) 25% AA, 50% Aa e 25% aa.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: D)</p>
+            <p>O progenitor AA só produz gametas A, e o aa só produz gametas a. Todos os filhos serão Aa.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>23. Em um cruzamento Aa x Aa, a proporção genotípica esperada é:</strong>
+          <div class="alternatives">
+            <p>A) 3 AA : 1 aa.</p>
+            <p>B) 1 AA : 2 Aa : 1 aa.</p>
+            <p>C) 1 Aa : 1 aa.</p>
+            <p>D) 100% Aa.</p>
+            <p>E) 2 AA : 2 aa.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: B)</p>
+            <p>O quadro de Punnett gera AA, Aa, Aa e aa, formando a razão 1:2:1.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>24. Se A é dominante e a é recessivo, a proporção fenotípica esperada em Aa x Aa é:</strong>
+          <div class="alternatives">
+            <p>A) 1 dominante : 1 recessivo.</p>
+            <p>B) 2 dominantes : 2 recessivos.</p>
+            <p>C) 3 dominantes : 1 recessivo.</p>
+            <p>D) 1 dominante : 3 recessivos.</p>
+            <p>E) 100% recessivo.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: C)</p>
+            <p>AA, Aa e Aa apresentam o fenótipo dominante; apenas aa apresenta o recessivo.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>25. Um indivíduo Aa pode formar quais tipos de gametas para esse gene?</strong>
+          <div class="alternatives">
+            <p>A) Apenas A.</p>
+            <p>B) Apenas a.</p>
+            <p>C) A e a.</p>
+            <p>D) AA e aa.</p>
+            <p>E) Aa e Aa.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: C)</p>
+            <p>Como os alelos se separam, metade dos gametas tende a receber A e metade tende a receber a.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>26. Em uma planta, flor roxa é dominante sobre flor branca. Duas plantas roxas tiveram uma descendente branca. Qual é uma explicação provável?</strong>
+          <div class="alternatives">
+            <p>A) As duas plantas roxas eram heterozigotas.</p>
+            <p>B) As duas plantas roxas eram AA.</p>
+            <p>C) A flor branca surgiu porque dominância impede alelos recessivos.</p>
+            <p>D) A descendente branca não recebeu genes dos pais.</p>
+            <p>E) A característica não pode seguir genética mendeliana.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: A)</p>
+            <p>Para nascer uma planta branca recessiva, ela deve ser aa. Cada pai roxo precisou fornecer um alelo a.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>27. Em um cruzamento teste, um indivíduo de fenótipo dominante é cruzado com um indivíduo:</strong>
+          <div class="alternatives">
+            <p>A) homozigoto dominante.</p>
+            <p>B) heterozigoto dominante.</p>
+            <p>C) homozigoto recessivo.</p>
+            <p>D) sem cromossomos.</p>
+            <p>E) com fenótipo ambiental apenas.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: C)</p>
+            <p>O cruzamento teste usa um homozigoto recessivo para descobrir se o dominante é AA ou Aa.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>28. Um indivíduo de fenótipo dominante, ao ser cruzado com aa, gerou metade dos descendentes recessivos. Seu genótipo era:</strong>
+          <div class="alternatives">
+            <p>A) AA.</p>
+            <p>B) Aa.</p>
+            <p>C) aa.</p>
+            <p>D) AABB.</p>
+            <p>E) impossível de estimar.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: B)</p>
+            <p>Se o cruzamento com aa gerou filhos aa, o indivíduo dominante carregava o alelo a, portanto era Aa.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>29. Em Aa x aa, qual é a chance esperada de descendentes com fenótipo recessivo?</strong>
+          <div class="alternatives">
+            <p>A) 0%.</p>
+            <p>B) 25%.</p>
+            <p>C) 50%.</p>
+            <p>D) 75%.</p>
+            <p>E) 100%.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: C)</p>
+            <p>O heterozigoto forma gametas A e a; o recessivo forma apenas a. Os descendentes podem ser Aa ou aa em partes iguais.</p>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <strong>30. Uma prova pede para analisar apenas uma característica, controlada por um par de alelos com dominância completa. Qual ferramenta é mais adequada para prever proporções simples de descendentes?</strong>
+          <div class="alternatives">
+            <p>A) Quadro de Punnett.</p>
+            <p>B) Cadeia alimentar.</p>
+            <p>C) Chave dicotômica de classificação.</p>
+            <p>D) Pirâmide ecológica.</p>
+            <p>E) Mapa climático.</p>
+          </div>
+          <button type="button" onclick="toggleAnswer(this)">Mostrar resposta</button>
+          <div class="answer">
+            <p class="final">Resposta: A)</p>
+            <p>O quadro de Punnett organiza os gametas possíveis e facilita prever genótipos e fenótipos dos descendentes.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Material de revisão escolar para estudo antes da prova.</p>
+    </footer>
+  </div>
+
+  <script>
+    function toggleAnswer(button) {
+      var answer = button.nextElementSibling;
+      var showing = answer.style.display === "block";
+      answer.style.display = showing ? "none" : "block";
+      button.textContent = showing ? "Mostrar resposta" : "Esconder resposta";
+    }
+  </script>
+</body>
+</html>
